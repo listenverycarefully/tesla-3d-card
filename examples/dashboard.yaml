@@ -1,0 +1,521 @@
+# The whole dashboard around the car. Replace my_tesla everywhere by the prefix of your own car (see docs/how-to.md, step 3 and 7).
+# Needs Mushroom, card-mod and the Tesla 3D card, all from HACS.
+views:
+- title: Tesla
+  path: tesla
+  icon: mdi:car-electric
+  type: sections
+  max_columns: 3
+  background: '#0e0f10'
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:tesla-3d-card
+      prefix: my_tesla
+      grid_options:
+        columns: full
+    - type: custom:mushroom-media-player-card
+      entity: media_player.my_tesla_media_player
+      name: Media
+      icon: mdi:music
+      use_media_info: true
+      media_controls:
+      - previous
+      - play_pause_stop
+      - next
+      volume_controls:
+      - volume_set
+      collapsible_controls: false
+      fill_container: true
+      grid_options:
+        columns: full
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; } {% if is_state(''binary_sensor.my_tesla_status'',''off'') %} ha-card { opacity: .35; position: relative; } ha-card::after { content: ''''; position: absolute; inset: 0; z-index: 9; } {% endif %}'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: custom:mod-card
+      grid_options:
+        columns: full
+      card_mod:
+        style: 'ha-card { background: #000 !important; border: none; border-radius: 18px; padding: 4px 8px; } {% if is_state(''binary_sensor.my_tesla_status'',''off'') %} ha-card { opacity: .35; position: relative; } ha-card::after { content: ''''; position: absolute; inset: 0; z-index: 9; } {% endif %}'
+      card:
+        type: vertical-stack
+        cards:
+        - type: horizontal-stack
+          cards:
+          - type: horizontal-stack
+            cards:
+            - type: custom:mushroom-template-card
+              entity: climate.my_tesla_climate
+              icon: mdi:fan
+              color: '{% set s = states(''climate.my_tesla_climate'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#3e6ae1'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+              primary: ''
+              vertical: true
+              tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: climate.toggle
+                  entity: climate.my_tesla_climate
+              icon_tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: climate.toggle
+                  entity: climate.my_tesla_climate
+              hold_action:
+                action: more-info
+              card_mod:
+                style:
+                  .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                  ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+            - type: custom:mushroom-template-card
+              entity: select.my_tesla_steering_wheel_heater
+              icon: mdi:steering
+              color: '{% set s = states(''select.my_tesla_steering_wheel_heater'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#3e6ae1'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+              primary: ''
+              vertical: true
+              tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: select.select_next
+                  entity: select.my_tesla_steering_wheel_heater
+              icon_tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: select.select_next
+                  entity: select.my_tesla_steering_wheel_heater
+              hold_action:
+                action: more-info
+              card_mod:
+                style:
+                  .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                  ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+            - type: custom:mushroom-template-card
+              entity: select.my_tesla_seat_heater_front_left
+              icon: mdi:car-seat-heater
+              color: '{% set s = states(''select.my_tesla_seat_heater_front_left'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#3e6ae1'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+              primary: ''
+              vertical: true
+              tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: select.select_next
+                  entity: select.my_tesla_seat_heater_front_left
+              icon_tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: select.select_next
+                  entity: select.my_tesla_seat_heater_front_left
+              hold_action:
+                action: more-info
+              card_mod:
+                style:
+                  .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                  ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          - type: tile
+            entity: climate.my_tesla_climate
+            name: Climate
+            hide_state: true
+            features:
+            - type: target-temperature
+            card_mod:
+              style:
+                .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-tile-icon, ha-tile-info { display: none !important; } hui-card-features { --feature-height: 48px; font-size: 16px; padding: 4px 0 !important; }'
+                ha-tile-container $: '.content { display: none !important; }'
+          - type: horizontal-stack
+            cards:
+            - type: custom:mushroom-template-card
+              entity: select.my_tesla_seat_heater_front_right
+              icon: mdi:car-seat-heater
+              color: '{% set s = states(''select.my_tesla_seat_heater_front_right'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#3e6ae1'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+              primary: ''
+              vertical: true
+              tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: select.select_next
+                  entity: select.my_tesla_seat_heater_front_right
+              icon_tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: select.select_next
+                  entity: select.my_tesla_seat_heater_front_right
+              hold_action:
+                action: more-info
+              card_mod:
+                style:
+                  .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                  ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+            - type: custom:mushroom-template-card
+              entity: switch.my_tesla_defrost
+              icon: mdi:car-defrost-front
+              color: '{% set s = states(''switch.my_tesla_defrost'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#ef5350'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+              primary: ''
+              vertical: true
+              tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: switch.toggle
+                  entity: switch.my_tesla_defrost
+              icon_tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: switch.toggle
+                  entity: switch.my_tesla_defrost
+              hold_action:
+                action: more-info
+              card_mod:
+                style:
+                  .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                  ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+            - type: custom:mushroom-template-card
+              entity: switch.my_tesla_sentry_mode
+              icon: mdi:record-circle-outline
+              color: '{% set s = states(''switch.my_tesla_sentry_mode'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#ef5350'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+              primary: ''
+              vertical: true
+              tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: switch.toggle
+                  entity: switch.my_tesla_sentry_mode
+              icon_tap_action:
+                action: perform-action
+                perform_action: script.tesla_command
+                data:
+                  command: switch.toggle
+                  entity: switch.my_tesla_sentry_mode
+              hold_action:
+                action: more-info
+              card_mod:
+                style:
+                  .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                  ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+        - type: horizontal-stack
+          cards:
+          - type: custom:mushroom-template-card
+            entity: select.my_tesla_seat_heater_rear_left
+            icon: mdi:car-seat-heater
+            color: '{% set s = states(''select.my_tesla_seat_heater_rear_left'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#3e6ae1'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+            primary: Back left
+            vertical: true
+            tap_action:
+              action: perform-action
+              perform_action: script.tesla_command
+              data:
+                command: select.select_next
+                entity: select.my_tesla_seat_heater_rear_left
+            icon_tap_action:
+              action: perform-action
+              perform_action: script.tesla_command
+              data:
+                command: select.select_next
+                entity: select.my_tesla_seat_heater_rear_left
+            hold_action:
+              action: more-info
+            card_mod:
+              style:
+                .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          - type: custom:mushroom-template-card
+            entity: select.my_tesla_seat_heater_rear_right
+            icon: mdi:car-seat-heater
+            color: '{% set s = states(''select.my_tesla_seat_heater_rear_right'') %}{{ {''low'': ''#f5a05a'', ''medium'': ''#f47b3a'', ''high'': ''#ef4b2c''}.get(s, ''#3e6ae1'' if s not in [''off'',''unknown'',''unavailable''] else ''#a7aaaf'') }}'
+            primary: Back right
+            vertical: true
+            tap_action:
+              action: perform-action
+              perform_action: script.tesla_command
+              data:
+                command: select.select_next
+                entity: select.my_tesla_seat_heater_rear_right
+            icon_tap_action:
+              action: perform-action
+              perform_action: script.tesla_command
+              data:
+                command: select.select_next
+                entity: select.my_tesla_seat_heater_rear_right
+            hold_action:
+              action: more-info
+            card_mod:
+              style:
+                .: 'ha-card { background: transparent !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 28px; } ha-tile-container { --ha-tile-padding: 0; }'
+                ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+    - type: tile
+      entity: climate.my_tesla_cabin_overheat_protection
+      name: Overheat protection
+      icon: mdi:sun-thermometer
+      color: '#3e6ae1'
+      features:
+      - type: climate-hvac-modes
+        style: icons
+        hvac_modes:
+        - 'off'
+        - fan_only
+        - cool
+      features_position: inline
+      grid_options:
+        columns: full
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; } {% if is_state(''binary_sensor.my_tesla_cabin_overheat_protection_actively_cooling'',''on'') %} ha-tile-icon { --tile-icon-color: #3e6ae1 !important; } {% else %} ha-tile-icon { --tile-icon-color: #a7aaaf !important; } {% endif %} {% if is_state(''binary_sensor.my_tesla_status'',''off'') %} ha-card { opacity: .35; position: relative; } ha-card::after { content: ''''; position: absolute; inset: 0; z-index: 9; } {% endif %}'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+  - type: grid
+    column_span: 1
+    cards:
+    - type: custom:mod-card
+      grid_options:
+        columns: full
+      card:
+        type: custom:mushroom-chips-card
+        alignment: justify
+        chips:
+        - type: template
+          content: My Tesla
+          icon: mdi:account-circle
+          icon_color: '#a7aaaf'
+          entity: binary_sensor.my_tesla_status
+          tap_action:
+            action: more-info
+        - type: template
+          content: '{{ ''Offline'' if is_state(''binary_sensor.my_tesla_status'',''off'') else ''Online'' }}'
+          icon: mdi:signal
+          icon_color: '#a7aaaf'
+          entity: binary_sensor.my_tesla_status
+          tap_action:
+            action: more-info
+        - type: template
+          content: '{{ ''Sentry on'' if is_state(''switch.my_tesla_sentry_mode'',''on'') else ''Sentry off'' }}'
+          icon: mdi:record-circle
+          icon_color: '{{ ''red'' if is_state(''switch.my_tesla_sentry_mode'',''on'') else ''grey'' }}'
+          entity: switch.my_tesla_sentry_mode
+          tap_action:
+            action: more-info
+        - type: template
+          content: '{{ ''Dashcam on'' if is_state(''binary_sensor.my_tesla_dashcam'',''on'') else ''Dashcam off'' }}'
+          icon: mdi:cctv
+          icon_color: '{{ ''red'' if is_state(''binary_sensor.my_tesla_dashcam'',''on'') else ''grey'' }}'
+          entity: binary_sensor.my_tesla_dashcam
+          tap_action:
+            action: more-info
+        - type: conditional
+          conditions:
+          - entity: binary_sensor.my_tesla_preconditioning
+            state: 'on'
+          chip:
+            type: template
+            content: Preconditioning
+            icon: mdi:car-clock
+            icon_color: orange
+            entity: binary_sensor.my_tesla_preconditioning
+            tap_action:
+              action: more-info
+        - type: template
+          content: '{{ states(''sensor.my_tesla_outside_temperature'', rounded=True, with_unit=True) }}'
+          icon: mdi:thermometer
+          icon_color: '#a7aaaf'
+          entity: sensor.my_tesla_outside_temperature
+          tap_action:
+            action: more-info
+        - type: template
+          content: '{{ now().strftime(''%H:%M'') }}'
+          icon: mdi:clock-outline
+          icon_color: '#a7aaaf'
+          entity: sun.sun
+          tap_action:
+            action: more-info
+        - type: template
+          content: '{{ ''Update ready'' if is_state(''update.my_tesla_update'',''on'') else state_attr(''update.my_tesla_update'',''installed_version'') }}'
+          icon: mdi:download
+          icon_color: '#a7aaaf'
+          entity: update.my_tesla_update
+          tap_action:
+            action: more-info
+        card_mod:
+          style: 'ha-card { --chip-background: transparent; --chip-border-width: 0; --chip-box-shadow: none; --primary-text-color: #f4f4f5; --chip-font-weight: 500; }'
+      card_mod:
+        style: 'ha-card { background: #000000 !important; border: none; border-radius: 18px; padding: 4px 8px; }'
+    - type: map
+      entities:
+      - entity: device_tracker.my_tesla_location
+        label_mode: icon
+      default_zoom: 16
+      hours_to_show: 12
+      theme_mode: dark
+      grid_options:
+        columns: full
+        rows: 3.5
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: custom:mushroom-template-card
+      entity: sensor.my_tesla_destination
+      icon: mdi:navigation-variant
+      color: '#3e6ae1'
+      primary: '{{ states(''sensor.my_tesla_destination'') }}'
+      secondary: '{% set parts = namespace(l=[]) %}{% if states(''sensor.my_tesla_time_to_arrival'') not in [''unknown'', ''unavailable'', ''''] %}{% set parts.l = parts.l + [''arrives '' ~ (states(''sensor.my_tesla_time_to_arrival'') | as_datetime | as_local).strftime(''%H:%M'')] %}{% endif %}{% if states(''sensor.my_tesla_distance_to_arrival'') not in [''unknown'', ''unavailable'', ''''] %}{% set parts.l = parts.l + [states(''sensor.my_tesla_distance_to_arrival'', rounded=True, with_unit=True)] %}{% endif %}{% if states(''sensor.my_tesla_traffic_delay'') | float(0) >= 1 %}{% set parts.l = parts.l + [states(''sensor.my_tesla_traffic_delay'') | float | round | string ~ '' min traffic''] %}{% endif %}{% if states(''sensor.my_tesla_state_of_charge_at_arrival'') not in [''unknown'', ''unavailable'', ''''] %}{% set parts.l = parts.l + [states(''sensor.my_tesla_state_of_charge_at_arrival'') | float | round | string ~ ''% on arrival''] %}{% endif %}{{ parts.l | join('', '') | capitalize }}'
+      multiline_secondary: true
+      tap_action:
+        action: more-info
+      grid_options:
+        columns: full
+      visibility:
+      - condition: state
+        entity: sensor.my_tesla_destination
+        state_not:
+        - unknown
+        - unavailable
+        - ''
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: tile
+      entity: number.my_tesla_charge_limit
+      name: Charge limit
+      icon: mdi:lightning-bolt
+      color: '#35b558'
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 6
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; } ha-tile-icon { --tile-icon-color: #a7aaaf !important; } {% if is_state(''binary_sensor.my_tesla_status'',''off'') %} ha-card { opacity: .35; position: relative; } ha-card::after { content: ''''; position: absolute; inset: 0; z-index: 9; } {% endif %}'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: tile
+      entity: number.my_tesla_charge_current
+      name: Charge current
+      color: '#35b558'
+      icon: mdi:current-ac
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 6
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; } ha-tile-icon { --tile-icon-color: #a7aaaf !important; } {% if is_state(''binary_sensor.my_tesla_status'',''off'') %} ha-card { opacity: .35; position: relative; } ha-card::after { content: ''''; position: absolute; inset: 0; z-index: 9; } {% endif %}'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: custom:mushroom-template-card
+      entity: sensor.my_tesla_charging
+      icon: mdi:ev-station
+      color: '{{ ''green'' if is_state(''sensor.my_tesla_charging'',''charging'') else ''grey'' }}'
+      primary: '{{ states(''sensor.my_tesla_charging'') | replace(''_'','' '') | capitalize }}'
+      secondary: '{% if is_state(''sensor.my_tesla_charging'',''charging'') %}{{ states(''sensor.my_tesla_charger_power'', with_unit=True) }}, {% endif %}{{ states(''sensor.my_tesla_charge_energy_added'', with_unit=True) }}{% if not is_state(''sensor.my_tesla_charging'',''charging'') %} added{% endif %}'
+      tap_action:
+        action: more-info
+      vertical: true
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: tile
+      entity: switch.my_tesla_charge
+      name: Charge
+      color: '#35b558'
+      vertical: true
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; } {% if is_state(''binary_sensor.my_tesla_status'',''off'') %} ha-card { opacity: .35; position: relative; } ha-card::after { content: ''''; position: absolute; inset: 0; z-index: 9; } {% endif %}'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: tile
+      entity: sensor.my_tesla_odometer
+      name: Odometer
+      icon: mdi:counter
+      color: '#a7aaaf'
+      vertical: true
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: tile
+      entity: sensor.my_tesla_usable_battery_level
+      name: Usable battery
+      icon: mdi:battery-heart-variant
+      color: '#a7aaaf'
+      vertical: true
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: tile
+      entity: sensor.my_tesla_estimate_battery_range
+      name: Estimated range
+      icon: mdi:map-marker-distance
+      color: '#a7aaaf'
+      vertical: true
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: custom:mushroom-template-card
+      entity: binary_sensor.my_tesla_battery_heater
+      icon: mdi:heat-wave
+      color: '{{ ''orange'' if is_state(''binary_sensor.my_tesla_battery_heater'',''on'') else ''grey'' }}'
+      primary: Battery heater
+      secondary: '{{ {''on'': ''Heating'', ''off'': ''Off''}.get(states(''binary_sensor.my_tesla_battery_heater''), ''Unknown'') }}'
+      tap_action:
+        action: more-info
+      vertical: true
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'
+    - type: history-graph
+      title: Energy
+      hours_to_show: 72
+      entities:
+      - entity: sensor.my_tesla_battery_level
+        name: Battery
+      grid_options:
+        columns: full
+        rows: 4
+      card_mod:
+        style:
+          .: 'ha-card { background: #000000 !important; border: none !important; border-radius: 18px !important; box-shadow: none !important; --primary-text-color: #f4f4f5; --secondary-text-color: #8e9196; --card-primary-color: #f4f4f5; --card-secondary-color: #8e9196; --ha-card-header-color: #f4f4f5; color: #f4f4f5; overflow: hidden; } ha-card { --mdc-icon-size: 26px; }'
+          ha-tile-icon $: '.container::before { opacity: 0 !important; }'
+          mushroom-shape-icon $: '.shape { background: none !important; --icon-color: #a7aaaf !important; }'

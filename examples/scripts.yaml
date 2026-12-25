@@ -1,0 +1,64 @@
+# Two optional scripts for the card. Replace my_tesla everywhere by the prefix of your own car (see docs/how-to.md, step 6).
+# tesla_command: refreshes the status first, so a car that has just fallen asleep is woken. It refuses the frunk.
+# tesla_wake: wakes the car and checks for up to a minute whether it is online.
+tesla_command:
+  alias: Tesla command
+  description: 'Used by the buttons on the Tesla dashboard. Refreshes the status of the car first: the Tesla integration wakes a sleeping car by itself, but fails with "not ''online''" when it still thinks the car is awake. Refuses the frunk.'
+  icon: mdi:car-electric
+  mode: parallel
+  max: 10
+  fields:
+    command:
+      name: Command
+      description: The action, such as button.press
+      required: true
+      selector:
+        text: {}
+    entity:
+      name: Entity
+      description: An entity of the car
+      required: true
+      selector:
+        entity:
+          integration: tesla_fleet
+  sequence:
+  - condition: template
+    value_template: '{{ entity is string and entity.split(''.'')[1].startswith(''my_tesla_'') and entity != ''cover.my_tesla_frunk'' }}'
+  - action: homeassistant.update_entity
+    data:
+      entity_id:
+      - binary_sensor.my_tesla_status
+  - delay:
+      milliseconds: 300
+  - action: '{{ command }}'
+    target:
+      entity_id: '{{ entity }}'
+  - delay:
+      seconds: 11
+  - action: homeassistant.update_entity
+    data:
+      entity_id:
+      - binary_sensor.my_tesla_status
+tesla_wake:
+  alias: Tesla wake
+  description: Used by the Wake button on the Tesla dashboard. Wakes the car and checks for up to a minute whether it is online.
+  icon: mdi:power
+  mode: single
+  max_exceeded: silent
+  sequence:
+  - action: button.press
+    target:
+      entity_id: button.my_tesla_wake
+  - repeat:
+      sequence:
+      - delay:
+          seconds: 11
+      - action: homeassistant.update_entity
+        data:
+          entity_id:
+          - binary_sensor.my_tesla_status
+      - delay:
+          milliseconds: 300
+      until:
+      - condition: template
+        value_template: '{{ is_state(''binary_sensor.my_tesla_status'', ''on'') or repeat.index >= 5 }}'

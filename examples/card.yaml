@@ -1,0 +1,3 @@
+type: custom:tesla-3d-card
+prefix: my_tesla # the first part of the entity names of your car
+color: "#8c0f14" # optional: the paint of your car

@@ -1,0 +1,4 @@
+node_modules/
+tools/osm/
+model/*.glb
+.DS_Store
