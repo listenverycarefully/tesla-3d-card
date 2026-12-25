@@ -31,6 +31,8 @@ You need Home Assistant 2024.8 or newer with your car linked through the [Tesla 
 
 `prefix` is the first part of the entity names of your car. For `sensor.model_3_battery_level` that is `model_3`.
 
+Rather have an AI assistant do it? Give it [this prompt](examples/prompt.md). It installs the card, turns on the right entities and builds the complete dashboard for your car.
+
 ## Downloads
 
 | File | What it is |
@@ -38,8 +40,9 @@ You need Home Assistant 2024.8 or newer with your car linked through the [Tesla 
 | [tesla-3d-card.js](https://github.com/listenverycarefully/tesla-3d-card/raw/main/dist/tesla-3d-card.js) | The card |
 | [tesla-model-3.txt](https://github.com/listenverycarefully/tesla-3d-card/raw/main/dist/tesla-model-3.txt) | The 3D model; it goes in the same folder as the card |
 | [card.yaml](examples/card.yaml) | The smallest example |
-| [scripts.yaml](examples/scripts.yaml) | Two optional scripts that make commands more reliable |
+| [scripts.yaml](examples/scripts.yaml) | Two scripts that make commands more reliable; optional for the card, needed for the complete dashboard |
 | [dashboard.yaml](examples/dashboard.yaml) | A complete dashboard around the car |
+| [prompt.md](examples/prompt.md) | A prompt that lets an AI assistant set it all up |
 | [Everything as a zip](https://github.com/listenverycarefully/tesla-3d-card/archive/refs/heads/main.zip) | All files, with the source code |
 
 ## Options

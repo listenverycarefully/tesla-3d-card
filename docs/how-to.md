@@ -6,6 +6,7 @@ This guide starts with a Tesla that is not linked yet and ends with a dashboard 
 
 - [How it fits together](#how-it-fits-together)
 - [What you need](#what-you-need)
+- [Let an AI assistant do it](#let-an-ai-assistant-do-it)
 - [Part 1: link your Tesla to Home Assistant](#part-1-link-your-tesla-to-home-assistant)
 - [Part 2: install the card](#part-2-install-the-card)
 - [Part 3: put the car on your dashboard](#part-3-put-the-car-on-your-dashboard)
@@ -37,6 +38,10 @@ The card talks only to Home Assistant. Home Assistant talks to Tesla, with keys 
 ### Another way: a service that does part 1 for you
 
 [Teslemetry](https://www.home-assistant.io/integrations/teslemetry/) and [Tessie](https://www.home-assistant.io/integrations/tessie/) are paid services with their own Home Assistant integration. You then need no developer account and no domain. The card knows the names those integrations use, but it has only been used with a real car through Tesla Fleet. If you choose one, follow its page and continue with [step 6](#step-6-turn-on-the-entities-that-are-off).
+
+## Let an AI assistant do it
+
+Part 1 you do yourself, because it needs your Tesla account. Parts 2 and 3 can be done by an AI assistant: give it [this prompt](../examples/prompt.md).
 
 ## Part 1: link your Tesla to Home Assistant
 
@@ -175,7 +180,9 @@ All entities of your car start with the same name. Go to **Settings**, **Devices
 
 Press the play button at the bottom right of the card. The demo should run through every state of the car. Nothing is sent to your real car.
 
-### Step 9 (optional): add the two scripts
+### Step 9: add the two scripts
+
+These are optional for the card itself. The [complete dashboard](#the-complete-dashboard) needs them.
 
 A sleeping car can take a while to answer. These scripts make that smoother:
 
@@ -230,13 +237,13 @@ entities:
 
 ### The complete dashboard
 
-[dashboard.yaml](../examples/dashboard.yaml) has the car with media, climate, seat heating, charging, a map and more around it. It needs [Mushroom](https://github.com/piitaya/lovelace-mushroom) and [card-mod](https://github.com/thomasloven/lovelace-card-mod) from HACS.
+[dashboard.yaml](../examples/dashboard.yaml) has the car with media, climate, seat heating, charging, a map and more around it. It needs [Mushroom](https://github.com/piitaya/lovelace-mushroom) and [card-mod](https://github.com/thomasloven/lovelace-card-mod) from HACS, and the scripts of [step 9](#step-9-add-the-two-scripts).
 
 1. Replace `my_tesla` everywhere in the file by your prefix.
 2. Make a new, empty dashboard at **Settings**, **Dashboards**.
 3. Open it, select the pencil, the menu with three dots and **Raw configuration editor**. Paste the text and save.
 
-Some cards in it use more entities that are off by default, such as Usable battery level, Estimate battery range, Battery heater and Cabin overheat protection. Turn them on as in step 6, or remove those cards. The map card shows where your car is, so think about who can see this dashboard.
+Some cards in it use more entities that are off by default: Usable battery level, Estimate battery range, State of charge at arrival, Traffic delay, Battery heater, Dashcam, Preconditioning, Cabin overheat protection and Cabin overheat protection actively cooling. Turn them on as in step 6, or remove those cards. The map card shows where your car is, so think about who can see this dashboard.
 
 ## What you see and what you can do
 
