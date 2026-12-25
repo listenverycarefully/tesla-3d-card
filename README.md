@@ -21,6 +21,10 @@ Drag to turn the car, and use the mouse wheel to zoom. The play button starts a 
 
 You need Home Assistant 2024.8 or newer with your car linked through the [Tesla Fleet](https://www.home-assistant.io/integrations/tesla_fleet/) integration. If it is not linked yet, start with [the how-to](docs/how-to.md#part-1-link-your-tesla-to-home-assistant).
 
+**With an AI assistant:** copy [this prompt](examples/prompt.md) into your assistant. It installs the card, turns on the right entities and builds the complete dashboard for your car.
+
+**By hand:**
+
 1. Add `https://github.com/listenverycarefully/tesla-3d-card` to HACS as a custom repository of the type **Dashboard**, and download **Tesla 3D card**.
 2. Add a card to your dashboard:
 
@@ -30,8 +34,6 @@ You need Home Assistant 2024.8 or newer with your car linked through the [Tesla 
    ```
 
 `prefix` is the first part of the entity names of your car. For `sensor.model_3_battery_level` that is `model_3`.
-
-Rather have an AI assistant do it? Give it [this prompt](examples/prompt.md). It installs the card, turns on the right entities and builds the complete dashboard for your car.
 
 ## Downloads
 
